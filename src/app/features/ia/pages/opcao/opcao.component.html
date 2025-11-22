@@ -1,0 +1,61 @@
+<div class="container">
+
+  <mat-card class="config-card">
+    <mat-card-title>Gerar Combo / Melhor Aposta</mat-card-title>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Objetivo da Odd</mat-label>
+      <input matInput type="number" [(ngModel)]="objetivo" step="0.01">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Tipo</mat-label>
+      <mat-select [(ngModel)]="tipo">
+        <mat-option value="segura">Segura</mat-option>
+        <mat-option value="combo">Combo</mat-option>
+        <mat-option value="alta">Alta probabilidade</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="buscar()">
+      Buscar
+    </button>
+
+  </mat-card>
+
+  <!-- LOADING -->
+  <div class="loading" *ngIf="loading">
+    <mat-spinner diameter="50"></mat-spinner>
+  </div>
+
+  <!-- ERRO -->
+  <mat-card class="error-card" *ngIf="errorMsg">
+    <mat-card-title>⚠ Nenhum resultado</mat-card-title>
+    <p>{{ errorMsg }}</p>
+  </mat-card>
+
+  <!-- RESULTADO -->
+  <mat-card class="resultado-card" *ngIf="resultado">
+
+    <mat-card-title>
+      Melhor Combo — Odd Total: {{ resultado.melhor_combo.total_odd }}
+    </mat-card-title>
+
+    <p>Score: {{ resultado.melhor_combo.score | number:'1.2-2' }}</p>
+    <p>Tipo: {{ resultado.tipo }}</p>
+    <p>Data: {{ resultado.date }}</p>
+
+    <h3>Jogos</h3>
+    <div *ngFor="let m of resultado.melhor_combo.markets" class="market-card">
+      <mat-card>
+        <mat-card-title>{{ m.fixture }}</mat-card-title>
+        <p>Tipo: {{ m.type }}</p>
+        <p>Odd: {{ m.odd }}</p>
+        <p>Confiança: {{ m.confidence | percent:'1.0-1' }}</p>
+        <p><strong>{{ m.description }}</strong></p>
+      </mat-card>
+    </div>
+
+  </mat-card>
+
+</div>

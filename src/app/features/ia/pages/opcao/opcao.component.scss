@@ -1,0 +1,35 @@
+.container {
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.full {
+  width: 100%;
+}
+
+.config-card {
+  margin-bottom: 20px;
+  padding: 20px;
+}
+
+.error-card {
+  background: #ffebee;
+  border-left: 6px solid #d32f2f;
+  color: #b71c1c;
+  margin-top: 20px;
+}
+
+.resultado-card {
+  margin-top: 20px;
+  padding: 15px;
+}
+
+.market-card {
+  margin-top: 10px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+}

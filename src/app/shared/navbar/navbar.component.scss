@@ -1,0 +1,22 @@
+.nav-bar {
+  padding: 0 20px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+  margin-left: 12px;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
